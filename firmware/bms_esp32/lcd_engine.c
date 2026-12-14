@@ -38,6 +38,16 @@ static const char* short_trend_tag(BmsTrend t) {
     }
 }
 
+static const char* short_relay_tag(RelayState st) {
+    switch (st) {
+        case RELAY_ST_OPEN:             return "OPEN";
+        case RELAY_ST_CLOSING_DEBOUNCE: return "CLSN";
+        case RELAY_ST_CLOSED:           return "CLSD";
+        case RELAY_ST_TRIPPED:          return "TRIP";
+        default:                        return "UNK ";
+    }
+}
+
 static void render_fault_override(LcdEngine *lcd,
                                   const BmsCellAnalysis *a,
                                   const FaultFsm *fsm,
@@ -53,14 +63,14 @@ static void render_fault_override(LcdEngine *lcd,
 
     if (fsm->state == FSM_SHUTDOWN) {
         format_row20(lcd->target[3], "REL:%-4s PRESS ACK! ",
-                     safety_relay_state_str(relay->relay_state));
+                     short_relay_tag(relay->relay_state));
     } else if (fsm->rec_stage != REC_NONE) {
         format_row20(lcd->target[3], "REL:%-4s REC:%-7s",
-                     safety_relay_state_str(relay->relay_state),
+                     short_relay_tag(relay->relay_state),
                      recovery_stage_to_str(fsm->rec_stage));
     } else {
         format_row20(lcd->target[3], "REL:%-4s dV:%4.0fmV  ",
-                     safety_relay_state_str(relay->relay_state),
+                     short_relay_tag(relay->relay_state),
                      (double)a->imbalance_mv);
     }
 }
@@ -82,7 +92,7 @@ static void render_page(LcdEngine *lcd,
             format_row20(lcd->target[1], "Vp:%5.2fV I:%5.1fA",
                          (double)a->pack_voltage_v,
                          (double)a->load_current_a);
-            format_row20(lcd->target[2], "MinC%u:%4.2f MaxC%u:%4.2f",
+            format_row20(lcd->target[2], "MnC%u:%4.2f MxC%u:%4.2f",
                          (unsigned)(a->weakest_cell_idx + 1U),
                          (double)a->weakest_cell_v,
                          (unsigned)(a->strongest_cell_idx + 1U),
@@ -123,7 +133,7 @@ static void render_page(LcdEngine *lcd,
             format_row20(lcd->target[2], "AdpW:%3.0f AdpC:%3.0fmV",
                          (double)a->adaptive_warn_mv,
                          (double)a->adaptive_crit_mv);
-            format_row20(lcd->target[3], "Rate:%4.2fC Rsk:%3uP2",
+            format_row20(lcd->target[3], "Rt:%4.2fC R:%3u P2/4",
                          (double)a->discharge_c_rate,
                          (unsigned)net->risk_score);
             break;
@@ -136,7 +146,7 @@ static void render_page(LcdEngine *lcd,
 
             format_row20(lcd->target[0], "FSM:%-6s Rel:%-4s",
                          short_fsm_tag(fsm->state),
-                         safety_relay_state_str(relay->relay_state));
+                         short_relay_tag(relay->relay_state));
             format_row20(lcd->target[1], "Src:%-5s Flts:%4lu",
                          fault_source_to_str(fsm->active_fault_src),
                          (unsigned long)fsm->total_fault_count);

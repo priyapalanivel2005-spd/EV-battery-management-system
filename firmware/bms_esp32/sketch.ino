@@ -103,6 +103,7 @@ static bool     gStressActive = false;
 static uint8_t  gStressStep = 0U;
 static uint32_t gStressStepSinceMs = 0U;
 static bool     gRemoteAckPulse = false;
+static uint32_t gRemoteAckWindowUntilMs = 0U;
 
 static float    gFrozenCells[BMS_NUM_CELLS];
 static float    gFrozenLoadA = 0.0f;
@@ -262,6 +263,7 @@ static void handle_command_str(const char *cmd) {
 
     if (strstr(cmd, "\"ack\"") || strcmp(cmd, "ack") == 0 || strstr(cmd, "fault clear")) {
         gRemoteAckPulse = true;
+        gRemoteAckWindowUntilMs = millis() + 1200U;
         gInjectMode = INJ_NONE;
         Serial.println(F("[CMD] Operator ACK & Fault Clear received"));
     } else if (strstr(cmd, "\"page\"") || strcmp(cmd, "page") == 0) {
@@ -374,11 +376,18 @@ static void sample_hardware_inputs(float out_cells[BMS_NUM_CELLS],
     bool sw_relay_jam = (digitalRead(PIN_SW_RELAY_JAM) == LOW);
     bool sw_adc_freeze = (digitalRead(PIN_SW_ADC_FAULT) == LOW);
     bool relay_fb_closed = (digitalRead(PIN_RELAY_FB) == LOW);
-    bool ack_pulse = gRemoteAckPulse;
+    bool ack_pulse = gRemoteAckPulse ||
+                     (gRemoteAckWindowUntilMs != 0U && (int32_t)(gRemoteAckWindowUntilMs - now_ms) > 0 &&
+                      (gFaultFsm.state == FSM_SHUTDOWN || gFaultFsm.state == FSM_FAILSAFE));
     bool page_pulse = false;
     uint8_t i;
 
     gRemoteAckPulse = false;
+    if (gRemoteAckWindowUntilMs != 0U &&
+        ((int32_t)(gRemoteAckWindowUntilMs - now_ms) <= 0 ||
+         (gFaultFsm.state == FSM_FAILSAFE && gFaultFsm.rec_stage != REC_NONE))) {
+        gRemoteAckWindowUntilMs = 0U;
+    }
 
     /* Debounce operator push buttons (active LOW) */
     {

@@ -10,7 +10,7 @@
   const DEFAULT_BROKER = 'wss://broker.emqx.io:8084/mqtt';
   const MAX_HISTORY_POINTS = 120;
   const MAX_FEED_ITEMS = 25;
-  const LIVE_TIMEOUT_MS = 15000;
+  const LIVE_TIMEOUT_MS = 45000;
 
   const FSM_NAMES = ['NORMAL', 'DEGRADED', 'FAILSAFE', 'SHUTDOWN'];
 
