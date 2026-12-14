@@ -3,6 +3,7 @@
 **Author:** Priyadharshini  
 **GitHub Repository:** https://github.com/priyapalanivel2005-spd/EV-battery-management-system  
 **Live Web Dashboard (GitHub Pages):** https://priyapalanivel2005-spd.github.io/EV-battery-management-system/  
+**Wokwi Simulation Project:** https://wokwi.com/projects/483317032867557377  
 
 An integrated, non-blocking, production-structured **Embedded Systems & IoT Battery Management System** built in modular C99/Arduino for **ESP32 (Wokwi Simulator)**, paired with **Blynk IoT** and a zero-backend **GitHub Pages Enterprise Analytics Dashboard** connected over secure MQTT WebSockets (`WSS`) with retained cloud state & browser persistence.
 
