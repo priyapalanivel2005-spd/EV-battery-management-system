@@ -5,4 +5,6 @@ Thumbs.db
 .vscode/
 .pio/
 node_modules/
+# Large local video recordings (>100 MB GitHub limit; hosted in Google Drive)
+*.mp4
 
