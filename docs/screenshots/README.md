@@ -1,2 +1,9 @@
-# Place screenshots captured from Wokwi Simulator, Serial Monitor, Blynk Console, and Live GitHub Pages Dashboard here.
+# Live Simulation & Dashboard Verification Screenshots
 
+All screenshots below were captured during live end-to-end execution across Wokwi ESP32, the GitHub Pages Enterprise Web Dashboard, and Blynk.Console:
+
+1. **[01_wokwi_normal_operation.png](01_wokwi_normal_operation.png)** — Wokwi ESP32 simulation running in `NORMAL` state (`15.09 V`, `79% SoC`, `32 mV` imbalance), green status LED active, relay energized, `20x4` I2C LCD Page 1/4 active, and Serial Monitor confirming Blynk Cloud + MQTT Broker connection.
+2. **[02_wokwi_failsafe_lcd_override.png](02_wokwi_failsafe_lcd_override.png)** — Immediate critical fault override (`! CRITICAL FAULT !` / `FAILSF` / `CELL_OV` / `SRC:CELL` / `REL:TRIPPED`) on Wokwi `20x4` LCD with red fault LED lit and relay opened following `4.34 V` overvoltage injection.
+3. **[03_web_dashboard_live_overview.png](03_web_dashboard_live_overview.png)** — Live GitHub Pages Web Dashboard (`LIVE — WOKWI ESP32 STREAMING`), displaying Executive Summary (`NORMAL`, `87%` Health, `13 LOW` Risk, `00:03:26` Uptime), `4S` cell voltage tiles (`C1`–`C4`), adaptive imbalance limits, and Wi-Fi/FIFO queue status (`91%` LCD I2C savings).
+4. **[04_web_dashboard_analytics_audit.png](04_web_dashboard_analytics_audit.png)** — Full-width Chart.js historical time-series graphs (Imbalance vs Adaptive Warn/Crit Envelope, Pack SoC & Load Current, Composite Risk & Pack Voltage), Operator Controls & Fault Injection panel, and Structured Fault State Machine Audit Log (`#16`–`#22`).
+5. **[05_blynk_enterprise_dashboard_live.png](05_blynk_enterprise_dashboard_live.png)** — Live Blynk.Console (`Modular BMS ESP32 • Online`), displaying synchronized pack voltage, cell voltages, adaptive limits, risk score, battery health, system uptime, stream mode (`LIVE`), maintenance advice, and time-series analytics chart.

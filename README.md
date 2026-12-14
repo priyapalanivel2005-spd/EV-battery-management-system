@@ -88,7 +88,7 @@ BMS-INTERN-PROJECT/
    - Go to **Settings -> Pages -> Deploy from a branch (`main` / `(root)`) -> Save**.
    - Open `https://<your-username>.github.io/<repo-name>/` — it connects immediately to your running Wokwi simulation over `wss://broker.emqx.io:8084/mqtt` on channel `elevance-bms-sim-2026`.
 3. **(Optional) Connect Blynk Mobile/Web App**:
-   - Paste your `BLYNK_TEMPLATE_ID`, `BLYNK_TEMPLATE_NAME`, and `BLYNK_AUTH_TOKEN` at the top of `firmware/bms_esp32/sketch.ino` and configure Virtual Pins `V0–V27` per [docs/WOKWI_CIRCUIT_AND_SETUP.md](docs/WOKWI_CIRCUIT_AND_SETUP.md).
+   - Paste your `BLYNK_TEMPLATE_ID`, `BLYNK_TEMPLATE_NAME`, and `BLYNK_AUTH_TOKEN` at the top of `firmware/bms_esp32/sketch.ino` and configure Virtual Pins `V0–V29` per [docs/WOKWI_CIRCUIT_AND_SETUP.md](docs/WOKWI_CIRCUIT_AND_SETUP.md).
 
 ---
 
@@ -101,4 +101,10 @@ BMS-INTERN-PROJECT/
 - [Assumptions Document](docs/ASSUMPTIONS.md)
 - [Self-Attestation Checklist](docs/SELF_ATTESTATION.md)
 - [Verification & Test Evidence](docs/VERIFICATION_EVIDENCE.md)
+- [Live Dashboard & Simulation Screenshots](docs/screenshots/README.md)
+  - [Wokwi Normal State & LCD](docs/screenshots/01_wokwi_normal_operation.png)
+  - [Wokwi Critical Fault Override](docs/screenshots/02_wokwi_failsafe_lcd_override.png)
+  - [GitHub Pages Live Overview](docs/screenshots/03_web_dashboard_live_overview.png)
+  - [GitHub Pages Analytics & Audit Log](docs/screenshots/04_web_dashboard_analytics_audit.png)
+  - [Blynk Enterprise Dashboard Online](docs/screenshots/05_blynk_enterprise_dashboard_live.png)
 
