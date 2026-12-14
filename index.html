@@ -187,8 +187,8 @@
         </div>
       </section>
 
-      <!-- Time-Series Analytics Charts -->
-      <section class="card span-2">
+      <!-- Time-Series Analytics Charts (Full Width for Clean Rendering) -->
+      <section class="card span-3">
         <div class="card-head">
           <div>
             <h2>Historical Trends &amp; Adaptive Imbalance Envelope (Task 6)</h2>
@@ -204,11 +204,15 @@
       </section>
 
       <!-- Remote Fault Injection & Operator Controls -->
-      <section class="card">
+      <section class="card span-3">
         <div class="card-head">
           <div>
             <h2>Operator Controls &amp; Fault Injection</h2>
             <p class="card-desc">Verify non-blocking protection, queue replay &amp; recovery</p>
+          </div>
+          <div class="scalability-box" id="scalabilityBox">
+            <span>BMS Engine RAM (compiled): <strong id="ramBytesText">-- B</strong></span>
+            <span>Channel Topic: <strong class="mono" id="topicText">--</strong></span>
           </div>
         </div>
         <div class="cmd-grid">
@@ -226,10 +230,6 @@
           <button class="btn btn-primary" data-cmd='{"cmd":"stress_on"}'>Start Stress Test</button>
           <button class="btn btn-ghost" data-cmd='{"cmd":"stress_off"}'>Stop Stress Test</button>
           <button class="btn btn-ghost" data-cmd='{"cmd":"clear"}'>Clear All Injections</button>
-        </div>
-        <div class="scalability-box" id="scalabilityBox">
-          <span>BMS Engine RAM (compiled): <strong id="ramBytesText">-- B</strong></span>
-          <span>Channel Topic: <strong class="mono" id="topicText">--</strong></span>
         </div>
       </section>
 

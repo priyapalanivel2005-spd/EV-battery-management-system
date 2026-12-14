@@ -87,6 +87,8 @@ function testRetainedHistoryChronologicalMerge() {
 
   assert.strictEqual(st.lastPacketSource, 'RETAINED');
   assert.strictEqual(st.history.length, 1);
+  assert.strictEqual(st.feed.length, 1);
+  assert.strictEqual(st.feed[0].mode, 'RETAINED');
 
   dash.applyIncomingMessage(st, 'bms/elevance-bms-sim-2026/history', JSON.stringify({
     points: [

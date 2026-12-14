@@ -86,7 +86,7 @@
       if (ts_ms > 0 && seenTs.has(ts_ms)) continue;
       seenTs.add(ts_ms);
       additions.push(normalizePoint({
-        label: `t+${Math.floor(ts_ms / 1000)}s`,
+        label: `${Math.floor(ts_ms / 1000)}s`,
         rxTime: Date.now(),
         ts_ms,
         pack_v: row[1],
@@ -182,11 +182,12 @@
         }
       }
 
-      if (topic.endsWith('/telemetry')) {
+      if (topic.endsWith('/telemetry') || state.feed.length === 0) {
+        const modeTag = topic.endsWith('/state') ? 'RETAINED' : (isQueued ? 'QUEUED' : 'LIVE');
         state.feed.unshift({
           rxTime: tNow,
           seq: data.seq,
-          mode: isQueued ? 'QUEUED' : 'LIVE',
+          mode: modeTag,
           q_age_ms: data.q_age_ms || 0,
           fsm_str: data.fsm_str || FSM_NAMES[data.fsm_state] || 'NORMAL',
           fault_str: data.fault_str || 'NONE',
@@ -540,15 +541,19 @@
 
     /* Update Stream Feed */
     if (appState.feed.length > 0) {
-      els.eventFeed.innerHTML = appState.feed.map((ev) => `
+      els.eventFeed.innerHTML = appState.feed.map((ev) => {
+        const badgeCls = ev.mode === 'QUEUED' ? 'badge-queued' :
+                         (ev.mode === 'RETAINED' ? 'badge-retained' : 'badge-live');
+        return `
         <div class="feed-item">
           <div>
-            <span class="badge ${ev.mode === 'QUEUED' ? 'badge-queued' : 'badge-live'}">${ev.mode}</span>
+            <span class="badge ${badgeCls}">${ev.mode}</span>
             <strong class="mono">#${ev.seq}</strong> ${ev.fsm_str} (${ev.fault_str})
           </div>
           <div class="mono" style="color:var(--muted);">dV:${ev.imb_mv}mV Q:${ev.q_depth}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     } else {
       els.eventFeed.innerHTML = '<div class="feed-empty">No events received yet. Start Wokwi simulation or wait for retained snapshot.</div>';
     }
