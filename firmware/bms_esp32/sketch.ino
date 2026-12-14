@@ -81,6 +81,7 @@ static bool              gBlynkPendingQueued = false;
 static bool              gBlynkHasPending = false;
 static uint8_t           gBlynkSliceIdx = 0U;
 static uint32_t          gLastBlynkSliceMs = 0U;
+static uint32_t          gBlynkLastLogSeq = 0U;
 
 /* ============================================================================
  * SIMULATION / FAULT INJECTION & BUTTON DEBOUNCE STATE
@@ -186,12 +187,21 @@ static void step_blynk_paced_sync(uint32_t now_ms) {
             Blynk.virtualWrite(V18, (int)snap->risk_score);
             break;
         case 1U:
-            Blynk.virtualWrite(V0, snap->pack_v);
-            Blynk.virtualWrite(V1, snap->pack_soc);
-            Blynk.virtualWrite(V2, snap->current_a);
-            Blynk.virtualWrite(V19, (int)snap->health_pct);
-            Blynk.virtualWrite(V22, snap->advice);
-            Blynk.virtualWrite(V23, (int)snap->fault_count);
+            {
+                char up_buf[16];
+                uint32_t hrs = snap->uptime_s / 3600U;
+                uint32_t mins = (snap->uptime_s % 3600U) / 60U;
+                uint32_t secs = snap->uptime_s % 60U;
+                snprintf(up_buf, sizeof(up_buf), "%02lu:%02lu:%02lu",
+                         (unsigned long)hrs, (unsigned long)mins, (unsigned long)secs);
+                Blynk.virtualWrite(V0, snap->pack_v);
+                Blynk.virtualWrite(V1, snap->pack_soc);
+                Blynk.virtualWrite(V2, snap->current_a);
+                Blynk.virtualWrite(V19, (int)snap->health_pct);
+                Blynk.virtualWrite(V22, snap->advice);
+                Blynk.virtualWrite(V23, (int)snap->fault_count);
+                Blynk.virtualWrite(V28, up_buf);
+            }
             break;
         case 2U:
             Blynk.virtualWrite(V3, snap->imbalance_mv);
@@ -211,12 +221,36 @@ static void step_blynk_paced_sync(uint32_t now_ms) {
             Blynk.virtualWrite(V26, snap->cells_v[2]);
             Blynk.virtualWrite(V27, snap->cells_v[3]);
 #endif
+            /* Stream every structured FSM transition sequentially to Blynk V29 without dropping */
+            {
+                uint8_t nlog = fault_fsm_get_log_count(&gFaultFsm);
+                uint8_t k;
+                for (k = 0U; k < nlog; ++k) {
+                    const FsmTransitionLogEntry *e = fault_fsm_get_log_entry(&gFaultFsm, k);
+                    if (e && e->seq > gBlynkLastLogSeq) {
+                        char log_line[96];
+                        snprintf(log_line, sizeof(log_line), "#%lu %.1fs %s->%s [%s/%s]",
+                                 (unsigned long)e->seq,
+                                 (double)e->timestamp_ms / 1000.0,
+                                 fsm_state_to_str(e->prev_state),
+                                 fsm_state_to_str(e->new_state),
+                                 fault_id_to_str(e->fault_id),
+                                 fault_source_to_str(e->fault_source));
+                        Blynk.virtualWrite(V29, log_line);
+                        gBlynkLastLogSeq = e->seq;
+                        break;
+                    }
+                }
+            }
             break;
     }
 
     gBlynkSliceIdx = (uint8_t)((gBlynkSliceIdx + 1U) % 4U);
     if (gBlynkSliceIdx == 0U) {
-        gBlynkHasPending = false;
+        /* Keep running if unsent FSM transitions remain in the ring */
+        uint8_t nlog = fault_fsm_get_log_count(&gFaultFsm);
+        const FsmTransitionLogEntry *latest = (nlog > 0U) ? fault_fsm_get_log_entry(&gFaultFsm, (uint8_t)(nlog - 1U)) : NULL;
+        gBlynkHasPending = (latest != NULL) && (latest->seq > gBlynkLastLogSeq);
     }
 }
 

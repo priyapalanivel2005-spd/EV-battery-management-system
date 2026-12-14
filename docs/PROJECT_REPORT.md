@@ -35,7 +35,7 @@ Because all structures are statically allocated (zero `malloc()` during operatio
 
 | Metric | 4 Cells (`BMS_NUM_CELLS = 4`) | 8 Cells | 12 Cells | 16 Cells (`BMS_NUM_CELLS = 16`) | Scaling Complexity |
 | --- | --- | --- | --- | --- | --- |
-| `BmsEngine` Struct Size | **248 bytes** | 296 bytes | 344 bytes | **392 bytes** (+144 B) | $O(N)$ (`12 B/cell`) |
+| `BmsEngine` Struct Size | **244 bytes** (measured ESP32) | 292 bytes | 340 bytes | **388 bytes** (+144 B) | $O(N)$ (`12 B/cell`) |
 | `SafetyRelaySystem` Struct Size | **504 bytes** | 840 bytes | 1176 bytes | **1512 bytes** | $O(N)$ (`84 B/cell` window) |
 | `TelemetryEngine` (32-slot FIFO) | **~8.5 KB** | ~9.8 KB | ~11.1 KB | **~12.4 KB** | $O(N)$ (`8 B/cell * 32 slots`) |
 | Total BMS Firmware Data RAM | **~11.6 KB** (2.2% of 520 KB ESP32 SRAM) | ~13.3 KB | ~15.0 KB | **~16.7 KB** (3.2% of 520 KB SRAM) | Linear, zero heap fragmentation |

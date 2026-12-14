@@ -187,6 +187,8 @@ Your Blynk Template (`TMPL3k8fZdOMx` / `New Template`) is already configured in 
 | `V22` | Maintenance Advice | `String` | — | Human-readable operator recommendation |
 | `V23` | Total Fault Count | `Integer` | `0` – `9999` | Cumulative fault counter |
 | `V24`–`V27` | Cell 1–4 Voltage | `Double` | `0` – `5` (`V`) | Individual cell gauges / charts |
+| `V28` | System Uptime | `String` | — | Live `HH:MM:SS` executive uptime |
+| `V29` | Structured Fault Log | `String` | — | Sequential FSM transition audit stream (Label / Terminal) |
 
 3. Open the **Web Dashboard** tab in your Blynk Template $\rightarrow$ drag widgets onto the canvas and bind each widget's Datastream:
    - **Labels / Value Displays:** `V11` (State), `V12` (Fault), `V13` (Source), `V17` (LIVE/QUEUED), `V22` (Advice), `V6/V7` (Weakest), `V8/V9` (Strongest), `V16` (Queue Depth), `V23` (Fault Count).
