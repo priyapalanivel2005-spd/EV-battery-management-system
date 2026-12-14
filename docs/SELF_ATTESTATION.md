@@ -34,7 +34,7 @@ I confirm that all six internship tasks and common submission deliverables have 
   - Event-driven emission on state/fault/relay edges, significant parameter deltas, or low-rate keepalive.
   - Fixed 32-slot chronological offline FIFO queue draining in order on non-blocking Wi-Fi/cloud reconnect (`LIVE` vs `QUEUED` mode).
   - Continuous Wi-Fi RSSI quality monitoring.
-  - Simultaneous Blynk Virtual Pins (`V0–V27`) and live Custom Web Dashboard.
+  - Simultaneous Blynk Virtual Pins (`V0–V29`) and live Custom Web Dashboard.
 
 - [x] **Task 6 — Enterprise Analytics & Decision Dashboard**
   - Historical time-series charts, composite Risk Score (`0–100`), overall battery health (`%`), uptime, fault counter, and human-readable recommendations.

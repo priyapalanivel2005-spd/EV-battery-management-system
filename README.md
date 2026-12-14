@@ -35,7 +35,7 @@ An integrated, non-blocking, production-structured **Embedded Systems & IoT Batt
 5. **Event-Driven Telemetry, Offline FIFO Queue & Live Dashboard (`telemetry_queue.c` / `sketch.ino`)**
    - Emits packets only on meaningful parameter deltas, state edges, or low-rate keepalive heartbeats.
    - Buffers missed packets into a fixed 32-slot chronological FIFO queue during Wi-Fi/cloud outages and replays them in order (`mode: "QUEUED"`) upon non-blocking reconnect.
-   - Monitors Wi-Fi RSSI quality and supports both **Blynk Cloud** (`V0–V27`) and the **Custom GitHub Pages Dashboard**.
+   - Monitors Wi-Fi RSSI quality and supports both **Blynk Cloud** (`V0–V29`) and the **Custom GitHub Pages Dashboard**.
 
 6. **Enterprise Analytics, Risk Scoring & Persistent GitHub Pages Dashboard (`index.html`, `assets/`)**
    - Computes composite Risk Score (`0–100`), Overall Battery Health (`%`), human-readable operator recommendations, time-series charts, and structured fault audit tables.
@@ -46,7 +46,8 @@ An integrated, non-blocking, production-structured **Embedded Systems & IoT Batt
 ## Repository Folder Structure
 
 ```text
-BMS-INTERN-PROJECT/
+EV-battery-management-system/
+├── .gitignore
 ├── index.html                        # Custom Live & Persistent Enterprise Web Dashboard (GitHub Pages Root)
 ├── assets/
 │   ├── styles.css                    # Responsive Dark Industrial UI Theme
@@ -71,9 +72,16 @@ BMS-INTERN-PROJECT/
 │   ├── ASSUMPTIONS.md                # Mandatory Assumptions Document
 │   ├── SELF_ATTESTATION.md           # Mandatory Self-Attestation Checklist
 │   ├── VERIFICATION_EVIDENCE.md      # Test Scenarios, Stress Results & Evidence
-│   └── screenshots/                  # Dashboard & Wokwi simulation screenshots
+│   └── screenshots/                  # Verified Wokwi, GitHub Pages & Blynk screenshots
+│       ├── README.md                 # Screenshot gallery & verification captions
+│       ├── 01_wokwi_normal_operation.png
+│       ├── 02_wokwi_failsafe_lcd_override.png
+│       ├── 03_web_dashboard_live_overview.png
+│       ├── 04_web_dashboard_analytics_audit.png
+│       └── 05_blynk_enterprise_dashboard_live.png
 ├── tests/
 │   ├── validate_firmware.py          # Static C/pinout/scalability/contract validator (4S & 16S)
+│   ├── test_algorithms.py            # C99 unit & stress verification suite (Tasks 1–6 & 16S scaling)
 │   └── test_dashboard.js             # Automated Node.js unit/integration tests for dashboard state & replay
 └── README.md
 ```
@@ -82,11 +90,10 @@ BMS-INTERN-PROJECT/
 
 ## Quick Start
 
-1. **Run Wokwi ESP32 Simulation**: See [docs/WOKWI_CIRCUIT_AND_SETUP.md](docs/WOKWI_CIRCUIT_AND_SETUP.md) for the exact manual pin wiring table or import `firmware/bms_esp32/` directly into [Wokwi](https://wokwi.com).
-2. **Host Custom Dashboard on GitHub Pages**:
-   - Push this repository to GitHub (`main` branch).
-   - Go to **Settings -> Pages -> Deploy from a branch (`main` / `(root)`) -> Save**.
-   - Open `https://<your-username>.github.io/<repo-name>/` — it connects immediately to your running Wokwi simulation over `wss://broker.emqx.io:8084/mqtt` on channel `elevance-bms-sim-2026`.
+1. **Run Wokwi ESP32 Simulation**: Open the live [Wokwi Simulation Project](https://wokwi.com/projects/483317032867557377), or import `firmware/bms_esp32/` using [docs/WOKWI_CIRCUIT_AND_SETUP.md](docs/WOKWI_CIRCUIT_AND_SETUP.md).
+2. **Host / Open Custom Dashboard on GitHub Pages**:
+   - Deployed from the `main` branch (`/(root)`) via **Settings -> Pages**.
+   - Open [https://priyapalanivel2005-spd.github.io/EV-battery-management-system/](https://priyapalanivel2005-spd.github.io/EV-battery-management-system/) — it connects immediately to your running Wokwi simulation over `wss://broker.emqx.io:8084/mqtt` on channel `elevance-bms-sim-2026`.
 3. **(Optional) Connect Blynk Mobile/Web App**:
    - Paste your `BLYNK_TEMPLATE_ID`, `BLYNK_TEMPLATE_NAME`, and `BLYNK_AUTH_TOKEN` at the top of `firmware/bms_esp32/sketch.ino` and configure Virtual Pins `V0–V29` per [docs/WOKWI_CIRCUIT_AND_SETUP.md](docs/WOKWI_CIRCUIT_AND_SETUP.md).
 
