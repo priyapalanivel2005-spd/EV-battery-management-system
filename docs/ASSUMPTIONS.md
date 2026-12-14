@@ -16,5 +16,5 @@
 4. **Cloud Telemetry & Long-Term Web Dashboard Continuity**
    - Public MQTT broker `broker.emqx.io` (`TCP 1883` from Wokwi ESP32, `WSS 8084` from GitHub Pages HTTPS) is assumed accessible for academic/prototype demonstration, with `broker.hivemq.com` (`8884`) available as fallback.
    - Because public MQTT brokers do not provide multi-month database archiving, long-term availability when opening the GitHub Pages dashboard later is achieved through **MQTT Retained Topics** (`state`, `history`, `faults`) combined with persistent **browser `localStorage`**, automatically transitioning to **LIVE** mode as soon as the Wokwi simulation is started.
-   - Blynk Cloud credentials are intentionally defaulted to safe placeholder strings so Wokwi compiles and streams to the Custom Web Dashboard out of the box; users entering their own Blynk Auth Token automatically activate simultaneous Blynk Cloud telemetry on Virtual Pins `V0–V27`.
+   - Firmware pairs placeholder-guard safety (`is_blynk_configured()`) with configured Blynk Cloud credentials (`TMPL3k8fZdOMx`), activating simultaneous telemetry across Virtual Pins `V0–V29` alongside the zero-backend GitHub Pages Web Dashboard.
 

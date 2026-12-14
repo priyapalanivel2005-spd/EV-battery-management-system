@@ -65,13 +65,21 @@ EV-battery-management-system/
 │       ├── libraries.txt             # LiquidCrystal_I2C, PubSubClient, Blynk
 │       └── wokwi.toml                # Wokwi CLI / project config
 ├── docs/
+│   ├── EV_BMS_Complete_Project_Report.pdf        # Printable PDF report with diagrams & screenshots
+│   ├── EV_BMS_Architecture_and_Workflow.pdf      # Printable 4-page Architecture, Workflow & FSM PDF
 │   ├── PROJECT_REPORT.md             # Full technical report & 4-to-16 cell scalability analysis
-│   ├── ARCHITECTURE_AND_WORKFLOW.md  # System architecture & operational workflow diagrams (Mermaid + ASCII)
+│   ├── ARCHITECTURE_AND_WORKFLOW.md  # System architecture & operational workflow diagrams (Visual PNGs)
 │   ├── WOKWI_CIRCUIT_AND_SETUP.md    # Exact pin-by-pin text wiring diagram, Wokwi, Blynk & Pages guide
 │   ├── BUG_LOG.md                    # Mandatory Bug Log
 │   ├── ASSUMPTIONS.md                # Mandatory Assumptions Document
 │   ├── SELF_ATTESTATION.md           # Mandatory Self-Attestation Checklist
 │   ├── VERIFICATION_EVIDENCE.md      # Test Scenarios, Stress Results & Evidence
+│   ├── diagrams/                     # High-resolution Architecture, Workflow, FSM & Continuity PNGs
+│   │   ├── README.md
+│   │   ├── 01_system_architecture_diagram.png
+│   │   ├── 02_workflow_diagram.png
+│   │   ├── 03_fault_state_machine_diagram.png
+│   │   └── 04_offline_queue_continuity_diagram.png
 │   └── screenshots/                  # Verified Wokwi, GitHub Pages & Blynk screenshots
 │       ├── README.md                 # Screenshot gallery & verification captions
 │       ├── 01_wokwi_normal_operation.png
@@ -101,8 +109,12 @@ EV-battery-management-system/
 
 ## Documentation Index
 
-- [Complete Project Report](docs/PROJECT_REPORT.md)
-- [System Architecture & Workflow Diagrams](docs/ARCHITECTURE_AND_WORKFLOW.md)
+- [Complete Project Report (Markdown)](docs/PROJECT_REPORT.md) | [Printable PDF](docs/EV_BMS_Complete_Project_Report.pdf)
+- [System Architecture & Workflow Diagrams (Markdown)](docs/ARCHITECTURE_AND_WORKFLOW.md) | [Printable PDF](docs/EV_BMS_Architecture_and_Workflow.pdf)
+  - [End-to-End System Architecture Diagram](docs/diagrams/01_system_architecture_diagram.png)
+  - [Deterministic Main Loop & Protection Workflow Diagram](docs/diagrams/02_workflow_diagram.png)
+  - [Task 4 Fault State Machine & Recovery Diagram](docs/diagrams/03_fault_state_machine_diagram.png)
+  - [Offline FIFO Queue & Cloud Continuity Diagram](docs/diagrams/04_offline_queue_continuity_diagram.png)
 - [Wokwi Manual Circuit Diagram & Deployment Guide](docs/WOKWI_CIRCUIT_AND_SETUP.md)
 - [Bug Log](docs/BUG_LOG.md)
 - [Assumptions Document](docs/ASSUMPTIONS.md)
